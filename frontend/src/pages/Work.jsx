@@ -137,7 +137,7 @@ function Work() {
             {copy.ctaGithub} ↗
           </a>
           <a
-            href="mailto:suiseiseki@stu.pku.edu.cn"
+            href="mailto:contact_me@aeoluswu.info"
             className="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-sm font-medium hover:bg-slate-50 transition-colors"
           >
             {copy.ctaEmail}
@@ -540,7 +540,7 @@ function Work() {
             <p className="text-xs sm:text-sm font-mono text-slate-600">{copy.consulting.note}</p>
             <div className="flex flex-wrap gap-3 text-sm shrink-0">
               <a
-                href="mailto:suiseiseki@stu.pku.edu.cn?subject=Fixed-Scope%20Engineering%20Sprint"
+                href="mailto:contact_me@aeoluswu.info?subject=Fixed-Scope%20Engineering%20Sprint"
                 className="px-4 py-2.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors shadow-sm"
               >
                 {copy.consulting.ctaEmail}

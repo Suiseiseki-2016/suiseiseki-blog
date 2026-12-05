@@ -16,7 +16,7 @@ export const PERSON_SCHEMA = {
   name: 'Aeolus Wu',
   alternateName: ['吴迪', 'Di Wu'],
   url: SITE_ORIGIN,
-  email: 'mailto:suiseiseki@stu.pku.edu.cn',
+  email: 'mailto:contact_me@aeoluswu.info',
   jobTitle: 'AI Systems & Full-Stack Product Engineer',
   affiliation: PEKING_UNIVERSITY_ORG,
   sameAs: ['https://github.com/Suiseiseki-2016'],

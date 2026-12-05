@@ -67,8 +67,8 @@ const ProfessionalBio = () => {
         </p>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600 inter-font print:text-xs print:mt-3">
           <span>
-            <a href="mailto:suiseiseki@stu.pku.edu.cn" className="hover:text-blue-600 underline">
-              suiseiseki@stu.pku.edu.cn
+            <a href="mailto:contact_me@aeoluswu.info" className="hover:text-blue-600 underline">
+              contact_me@aeoluswu.info
             </a>
           </span>
           <span>
