@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 
 function NotFound() {
   useEffect(() => {
-    document.title = '404 - Page Not Found - Di Wu'
-    return () => { document.title = 'Di Wu' }
+    document.title = '404 - Page Not Found - Aeolus Wu'
+    return () => { document.title = 'Aeolus Wu' }
   }, [])
 
   return (

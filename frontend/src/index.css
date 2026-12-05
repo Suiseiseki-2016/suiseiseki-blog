@@ -205,6 +205,22 @@ code {
   padding-left: 0.5714286em;
 }
 
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+}
+
 .prose tbody tr {
   border-bottom-width: 1px;
   border-bottom-color: #e5e7eb;
@@ -216,4 +232,20 @@ code {
   padding-right: 0.5714286em;
   padding-bottom: 0.5714286em;
   padding-left: 0.5714286em;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
 }

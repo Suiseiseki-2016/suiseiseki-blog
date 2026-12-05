@@ -1,20 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiUrl } from '../api'
+import { usePageMeta } from '../seo/usePageMeta'
+import { STATIC_ROUTE_META } from '../seo/siteMeta'
 
 const PAGE_SIZE = 10
 
 function PostsList() {
+  usePageMeta(STATIC_ROUTE_META['/'])
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
   const [error, setError] = useState(null)
   const [hasMore, setHasMore] = useState(true)
   const [offset, setOffset] = useState(0)
-
-  useEffect(() => {
-    document.title = 'Posts - Di Wu'
-  }, [])
 
   useEffect(() => {
     setLoading(true)
@@ -124,6 +123,27 @@ function PostsList() {
 
   return (
     <div>
+      <div className="mb-6 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="text-sm text-slate-700">
+          <span className="font-semibold text-slate-900">Engineering Portfolio &amp; Static Demo:</span>{' '}
+          Explore bilingual system case studies (Streaming AI, MCP Server, Multi-Tenant AI Sandboxes, LLM Telemetry, VLM Security).
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs font-mono">
+          <Link
+            to="/work"
+            className="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors"
+          >
+            Work Portfolio →
+          </Link>
+          <Link
+            to="/showcase/lecture-note"
+            className="px-3 py-1.5 rounded-lg bg-[#2e7761] text-white font-semibold hover:bg-[#205647] transition-colors"
+          >
+            Interactive Demo →
+          </Link>
+        </div>
+      </div>
+
       <h1 className="text-3xl font-bold mb-8 text-gray-900">Posts</h1>
       <div className="space-y-6">
         {posts.map((post) => (

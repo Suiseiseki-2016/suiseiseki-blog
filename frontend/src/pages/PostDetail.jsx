@@ -2,6 +2,19 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import 'katex/dist/katex.min.css'
 import { apiUrl } from '../api'
+import { usePageMeta } from '../seo/usePageMeta'
+import { DEFAULT_OG_IMAGE, PEKING_UNIVERSITY_ORG, PERSON_SCHEMA, SITE_ORIGIN } from '../seo/siteMeta'
+
+function disambiguatePkuMeta(text) {
+  if (!text) return text
+  if (
+    /\bPKU\b/i.test(text) &&
+    !/Peking University|Blackboard LMS|AI Learning Workbench|MCP Server/i.test(text)
+  ) {
+    return `${text} — Peking University AI Learning Workbench & MCP Server`
+  }
+  return text
+}
 
 function stripLeadingDuplicateH1Html(html, title) {
   if (!html || !title || typeof DOMParser === 'undefined') return html
@@ -106,10 +119,48 @@ function PostDetail() {
     [post?.content, post?.title]
   )
 
-  useEffect(() => {
-    if (post?.title) document.title = `${post.title} - Di Wu`
-    return () => { document.title = 'Di Wu' }
-  }, [post])
+  const postMeta = useMemo(() => {
+    if (!post?.title) {
+      return {
+        title: 'Blog Post — Aeolus Wu',
+        description:
+          'Technical engineering notes by Aeolus Wu (Peking University): AI systems, MCP Servers, multi-agent orchestration, and security research.',
+        canonical: `${SITE_ORIGIN}/posts/${slug || ''}`,
+        ogType: 'article',
+        ogImage: DEFAULT_OG_IMAGE,
+      }
+    }
+    const safeTitle = disambiguatePkuMeta(post.title)
+    const safeDesc = disambiguatePkuMeta(post.summary || post.title)
+    return {
+      title: `${safeTitle} — Aeolus Wu`,
+      description: safeDesc,
+      ogTitle: `${safeTitle} — Aeolus Wu`,
+      ogDescription: safeDesc,
+      ogType: 'article',
+      ogImage: DEFAULT_OG_IMAGE,
+      canonical: `${SITE_ORIGIN}/posts/${post.slug || slug}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          PERSON_SCHEMA,
+          {
+            '@type': 'BlogPosting',
+            headline: safeTitle,
+            description: safeDesc,
+            datePublished: post.published_at || undefined,
+            url: `${SITE_ORIGIN}/posts/${post.slug || slug}`,
+            author: { '@id': `${SITE_ORIGIN}/#person` },
+            about: /\bPKU\b|北大|北京大学/i.test(`${post.title} ${post.summary || ''}`)
+              ? PEKING_UNIVERSITY_ORG
+              : undefined,
+          },
+        ],
+      },
+    }
+  }, [post, slug])
+
+  usePageMeta(postMeta)
 
   useEffect(() => {
     setLoading(true)
